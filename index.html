@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+
+<meta name="theme-color" content="#0759b8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<title>Duty Manager</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+    margin:0;
+    padding:0;
+    background:#f4f6f8;
+    color:#101828;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    min-height:100vh;
+}
+
+.app{
+    width:100%;
+    max-width:680px;
+    margin:auto;
+}
+
+/* HEADER */
+
+.header{
+    background:linear-gradient(135deg,#0759b8,#063d7d);
+    color:white;
+    padding:22px 18px 20px;
+    box-shadow:0 4px 18px rgba(0,0,0,.18);
+}
+
+.title{
+    font-size:25px;
+    font-weight:900;
+}
+
+.subtitle{
+    margin-top:5px;
+    font-size:11px;
+    opacity:.9;
+}
+
+.clock{
+    margin-top:13px;
+    font-size:11px;
+    font-weight:700;
+}
+
+/* CONTENT */
+
+.content{
+    padding:14px;
+}
+
+/* MAIN BUTTONS */
+
+.buttons{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+    margin-bottom:14px;
+}
+
+.mainBtn{
+    width:100%;
+    border:1px solid #e1e6ed;
+    border-radius:17px;
+    background:#fff;
+    padding:16px;
+    text-align:left;
+    cursor:pointer;
+    box-shadow:0 3px 12px rgba(16,24,40,.06);
+}
+
+.mainBtn:active{
+    transform:scale(.985);
+}
+
+.mainBtn.active{
+    background:#0759b8;
+    color:#fff;
+    border-color:#0759b8;
+}
+
+.num{
+    display:inline-flex;
+    width:30px;
+    height:30px;
+    align-items:center;
+    justify-content:center;
+    border-radius:9px;
+    background:#eaf3ff;
+    color:#0759b8;
+    font-weight:900;
+    font-size:13px;
+    margin-right:7px;
+}
+
+.active .num{
+    background:rgba(255,255,255,.2);
+    color:#fff;
+}
+
+.btnTitle{
+    font-size:14px;
+    font-weight:900;
+}
+
+.btnDesc{
+    display:block;
+    margin:7px 0 0 39px;
+    color:#667085;
+    font-size:10px;
+    line-height:1.5;
+}
+
+.active .btnDesc{
+    color:rgba(255,255,255,.9);
+}
+
+/* RESULT */
+
+.card{
+    background:#fff;
+    border:1px solid #e1e6ed;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 4px 16px rgba(16,24,40,.06);
+}
+
+.cardHead{
+    padding:13px 15px;
+    background:#eaf3ff;
+    color:#063d7d;
+    font-size:11px;
+    font-weight:900;
+}
+
+.result{
+    padding:21px 15px;
+    text-align:center;
+}
+
+.person{
+    color:#0759b8;
+    font-size:35px;
+    font-weight:900;
+}
+
+.nightBadge{
+    display:inline-block;
+    margin-top:8px;
+    padding:7px 12px;
+    border-radius:10px;
+    background:#e8f7ef;
+    color:#16834b;
+    font-size:10px;
+    font-weight:900;
+}
+
+.range{
+    margin-top:12px;
+    font-size:14px;
+    font-weight:900;
+}
+
+.small{
+    margin-top:5px;
+    color:#667085;
+    font-size:10px;
+}
+
+.next{
+    margin-top:18px;
+    padding-top:15px;
+    border-top:1px solid #e4e7ec;
+}
+
+.nextLabel{
+    color:#667085;
+    font-size:10px;
+    font-weight:800;
+}
+
+.nextPerson{
+    margin-top:5px;
+    color:#6d42c1;
+    font-size:21px;
+    font-weight:900;
+}
+
+/* TEAM */
+
+.team{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-top:14px;
+}
+
+.teamCard{
+    background:#fff;
+    border:1px solid #e1e6ed;
+    border-radius:15px;
+    padding:13px 4px;
+    text-align:center;
+}
+
+.teamName{
+    font-size:11px;
+    font-weight:900;
+}
+
+.icon{
+    margin-top:7px;
+    font-size:21px;
+}
+
+.duty{
+    margin-top:6px;
+    font-size:9px;
+    font-weight:900;
+}
+
+.day{
+    color:#16834b;
+}
+
+.night{
+    color:#0759b8;
+}
+
+.off{
+    color:#6d42c1;
+}
+
+/* LIFETIME */
+
+.lifetime{
+    margin-top:14px;
+    background:#fff;
+    border:1px solid #e1e6ed;
+    border-radius:18px;
+    padding:14px;
+}
+
+.lifeControls{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:7px;
+}
+
+.lifeBtn{
+    border:1px solid #d9dee7;
+    background:#fff;
+    border-radius:11px;
+    padding:11px 4px;
+    font-size:9px;
+    font-weight:900;
+    cursor:pointer;
+}
+
+.lifeBtn.primary{
+    background:#0759b8;
+    color:#fff;
+    border-color:#0759b8;
+}
+
+.lifePosition{
+    margin:13px 0;
+    text-align:center;
+    color:#667085;
+    font-size:10px;
+}
+
+.lifeList{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.lifeRow{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:13px;
+    border:1px solid #e4e7ec;
+    border-radius:14px;
+}
+
+.lifeDate{
+    font-size:11px;
+    font-weight:900;
+}
+
+.lifeSub{
+    margin-top:4px;
+    color:#667085;
+    font-size:9px;
+}
+
+.badge{
+    white-space:nowrap;
+    padding:7px 9px;
+    border-radius:9px;
+    background:#eaf3ff;
+    color:#0759b8;
+    font-size:9px;
+    font-weight:900;
+}
+
+/* INFORMATION */
+
+.info{
+    margin-top:14px;
+    padding:15px;
+    background:#fff;
+    border:1px solid #e1e6ed;
+    border-radius:17px;
+}
+
+.infoTitle{
+    font-size:12px;
+    font-weight:900;
+}
+
+.infoText{
+    margin-top:8px;
+    color:#667085;
+    font-size:10px;
+    line-height:1.7;
+}
+
+/* DESKTOP */
+
+@media(min-width:560px){
+
+    .buttons{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .mainBtn{
+        text-align:center;
+    }
+
+    .num{
+        margin:0 0 7px;
+    }
+
+    .btnDesc{
+        margin-left:0;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="header">
+
+    <div class="title">
+        👷 Duty Manager
+    </div>
+
+    <div class="subtitle">
+        Vishal • Sunil • Maktum
+    </div>
+
+    <div
+        id="clock"
+        class="clock">
+    </div>
+
+</header>
+
+
+<main class="content">
+
+    <!-- ONLY 3 MAIN BUTTONS -->
+
+    <div class="buttons">
+
+        <button
+            id="currentBtn"
+            class="mainBtn active"
+            onclick="showCurrent()">
+
+            <span class="num">1</span>
+
+            <span class="btnTitle">
+                CURRENT WEEK
+            </span>
+
+            <span class="btnDesc">
+                See today's duty
+            </span>
+
+        </button>
+
+
+        <button
+            id="comingBtn"
+            class="mainBtn"
+            onclick="showComing()">
+
+            <span class="num">2</span>
+
+            <span class="btnTitle">
+                COMING WEEK
+            </span>
+
+            <span class="btnDesc">
+                See next week's duty
+            </span>
+
+        </button>
+
+
+        <button
+            id="lifetimeBtn"
+            class="mainBtn"
+            onclick="showLifetime()">
+
+            <span class="num">3</span>
+
+            <span class="btnTitle">
+                LIFETIME
+            </span>
+
+            <span class="btnDesc">
+                See endless rotation
+            </span>
+
+        </button>
+
+    </div>
+
+
+    <!-- MAIN RESULT -->
+
+    <div
+        id="result"
+        class="card">
+    </div>
+
+
+    <!-- TEAM -->
+
+    <div
+        id="team"
+        class="team">
+    </div>
+
+
+    <!-- LIFETIME -->
+
+    <div
+        id="lifetimeBox"
+        class="lifetime"
+        style="display:none">
+
+        <div class="lifeControls">
+
+            <button
+                class="lifeBtn"
+                onclick="moveLifetime(-12)">
+                ← 12 WEEKS
+            </button>
+
+            <button
+                class="lifeBtn primary"
+                onclick="resetLifetime()">
+                TODAY
+            </button>
+
+            <button
+                class="lifeBtn"
+                onclick="moveLifetime(12)">
+                12 WEEKS →
+            </button>
+
+        </div>
+
+        <div
+            id="lifePosition"
+            class="lifePosition">
+        </div>
+
+        <div
+            id="lifeList"
+            class="lifeList">
+        </div>
+
+    </div>
+
+
+    <!-- RULE -->
+
+    <div class="info">
+
+        <div class="infoTitle">
+            🔄 Duty rules
+        </div>
+
+        <div class="infoText">
+
+            <b>Vishal and Sunil:</b>
+            When assigned Sunday night, they continue
+            night duty through Saturday.
+
+            <br><br>
+
+            <b>Maktum:</b>
+            Day duty normally. He does
+            <b>Sunday night only</b> on his Sunday turn.
+            He does NOT continue night duty Monday–Saturday.
+
+            <br><br>
+
+            <b>Sunday night rotation:</b><br>
+
+            Vishal → Sunil → Maktum → Vishal → Sunil → Maktum → forever.
+
+            <br><br>
+
+            <b>Starting schedule:</b><br>
+
+            3–8 Aug 2026:
+            Vishal DAY • Maktum DAY • Sunil NIGHT
+
+            <br>
+
+            9–15 Aug:
+            Vishal NIGHT
+
+            <br>
+
+            16–22 Aug:
+            Sunil NIGHT
+
+            <br>
+
+            23 Aug:
+            Maktum Sunday NIGHT only
+
+        </div>
+
+    </div>
+
+</main>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   DUTY CONFIGURATION
+========================================================= */
+
+
+/*
+    The first normal Sunday-night rotation
+    starts on 9 August 2026.
+
+    Sunday assignments:
+
+    9 Aug  → Vishal
+    16 Aug → Sunil
+    23 Aug → Maktum
+    30 Aug → Vishal
+    6 Sep  → Sunil
+    13 Sep → Maktum
+    ...
+
+    This repeats forever.
+*/
+
+const ROTATION_START =
+    new Date(2026,7,9);
+
+
+/*
+    Order of Sunday-night duty.
+*/
+
+const SUNDAY_ROTATION = [
+    "Vishal",
+    "Sunil",
+    "Maktum"
+];
+
+
+/*
+    Historical starting week.
+
+    3–8 August:
+    Vishal = DAY
+    Maktum = DAY
+    Sunil  = NIGHT
+*/
+
+const INITIAL_WEEK =
+    new Date(2026,7,3);
+
+
+/*
+    9 August is the first Sunday
+    in the permanent rotation.
+*/
+
+const FIRST_SUNDAY =
+    new Date(2026,7,9);
+
+
+/*
+    Used by lifetime display.
+*/
+
+let lifetimeOffset = 0;
+
+
+/* =========================================================
+   DATE FUNCTIONS
+========================================================= */
+
+function cleanDate(date){
+
+    return new Date(
+        date.getFullYear(),
+        date.getMonth(),
+        date.getDate()
+    );
+
+}
+
+
+function addDays(date,days){
+
+    const result =
+        cleanDate(date);
+
+    result.setDate(
+        result.getDate()+days
+    );
+
+    return result;
+
+}
+
+
+function sundayOf(date){
+
+    const result =
+        cleanDate(date);
+
+    result.setDate(
+        result.getDate() -
+        result.getDay()
+    );
+
+    return result;
+
+}
+
+
+function dayDifference(a,b){
+
+    return Math.round(
+        (
+            cleanDate(a).getTime()
+            -
+            cleanDate(b).getTime()
+        )
+        /
+        86400000
+    );
+
+}
+
+
+function sameDay(a,b){
+
+    return (
+        a.getFullYear() === b.getFullYear()
+        &&
+        a.getMonth() === b.getMonth()
+        &&
+        a.getDate() === b.getDate()
+    );
+
+}
+
+
+function formatDate(date){
+
+    return date.toLocaleDateString(
+        undefined,
+        {
+            day:"numeric",
+            month:"short",
+            year:"numeric"
+        }
+    );
+
+}
+
+
+function formatLongDate(date){
+
+    return date.toLocaleDateString(
+        undefined,
+        {
+            weekday:"long",
+            day:"numeric",
+            month:"long",
+            year:"numeric"
+        }
+    );
+
+}
+
+
+/* =========================================================
+   SUNDAY NIGHT PERSON
+========================================================= */
+
+function getSundayNightPerson(sunday){
+
+    /*
+       Special historical week.
+
+       3–8 Aug is NOT calculated by the
+       normal Sunday rotation.
+    */
+
+    if(
+        sameDay(
+            sunday,
+            INITIAL_WEEK
+        )
+    ){
+
+        return "Sunil";
+
+    }
+
+
+    const difference =
+        dayDifference(
+            sunday,
+            FIRST_SUNDAY
+        );
+
+
+    const weekNumber =
+        Math.floor(
+            difference / 7
+        );
+
+
+    /*
+       Endless modulo rotation.
+
+       0 = Vishal
+       1 = Sunil
+       2 = Maktum
+    */
+
+    const index =
+        ((weekNumber % 3) + 3) % 3;
+
+
+    return SUNDAY_ROTATION[index];
+
+}
+
+
+/* =========================================================
+   WEEK DUTY RULE
+========================================================= */
+
+function getWeekSchedule(sunday){
+
+    const saturday =
+        addDays(
+            sunday,
+            6
+        );
+
+
+    /*
+       Historical week:
+       3–8 August.
+    */
+
+    if(
+        sameDay(
+            sunday,
+            INITIAL_WEEK
+        )
+    ){
+
+        return {
+            sundayNight:"Sunil",
+
+            mondayToSaturdayNight:"Sunil",
+
+            vishal:"DAY",
+
+            sunil:"NIGHT",
+
+            maktum:"DAY"
+        };
+
+    }
+
+
+    const sundayPerson =
+        getSundayNightPerson(
+            sunday
+        );
+
+
+    /*
+       If Maktum gets Sunday night,
+       he ONLY works Sunday night.
+
+       He does not continue Monday–Saturday.
+    */
+
+    if(
+        sundayPerson === "Maktum"
+    ){
+
+        /*
+           The Monday–Saturday night duty alternates
+           between Vishal and Sunil.
+
+           We choose the person who did not
+           perform the previous Vishal/Sunil block.
+
+           This keeps Maktum Sunday-only.
+        */
+
+        const previousSunday =
+            addDays(
+                sunday,
+                -7
+            );
+
+
+        const previousPerson =
+            getSundayNightPerson(
+                previousSunday
+            );
+
+
+        let weekdayNight =
+            "Vishal";
+
+
+        if(
+            previousPerson === "Vishal"
+        ){
+
+            weekdayNight =
+                "Sunil";
+
+        }
+
+
+        if(
+            previousPerson === "Maktum"
+        ){
+
+            /*
+               After Maktum's Sunday,
+               alternate based on the week number.
+            */
+
+            const difference =
+                dayDifference(
+                    sunday,
+                    FIRST_SUNDAY
+                );
+
+
+            const block =
+                Math.floor(
+                    difference / 7
+                );
+
+
+            weekdayNight =
+                block % 2 === 0
+                    ? "Vishal"
+                    : "Sunil";
+
+        }
+
+
+        return {
+
+            sundayNight:"Maktum",
+
+            mondayToSaturdayNight:
+                weekdayNight,
+
+            vishal:
+                weekdayNight === "Vishal"
+                    ? "NIGHT MON-SAT"
+                    : "DAY",
+
+            sunil:
+                weekdayNight === "Sunil"
+                    ? "NIGHT MON-SAT"
+                    : "DAY",
+
+            maktum:
+                "NIGHT SUNDAY ONLY"
+
+        };
+
+    }
+
+
+    /*
+       Vishal or Sunil has Sunday night.
+
+       That person continues night duty
+       Sunday through Saturday.
+    */
+
+    return {
+
+        sundayNight:
+            sundayPerson,
+
+        mondayToSaturdayNight:
+            sundayPerson,
+
+        vishal:
+            sundayPerson === "Vishal"
+                ? "NIGHT SUN-SAT"
+                : "DAY",
+
+        sunil:
+            sundayPerson === "Sunil"
+                ? "NIGHT SUN-SAT"
+                : "DAY",
+
+        maktum:
+            "DAY"
+
+    };
+
+}
+
+
+/* =========================================================
+   DISPLAY WEEK
+========================================================= */
+
+function displayWeek(
+    sunday,
+    title
+){
+
+    const saturday =
+        addDays(
+            sunday,
+            6
+        );
+
+
+    const schedule =
+        getWeekSchedule(
+            sunday
+        );
+
+
+    const nextSunday =
+        addDays(
+            sunday,
+            7
+        );
+
+
+    const nextPerson =
+        getSundayNightPerson(
+            nextSunday
+        );
+
+
+    let mainPerson =
+        schedule.sundayNight;
+
+
+    let rangeText =
+        formatDate(sunday)
+        +
+        " → "
+        +
+        formatDate(saturday);
+
+
+    let badgeText =
+        "SUNDAY NIGHT DUTY";
+
+
+    /*
+       If Maktum is the Sunday person,
+       explicitly show Sunday-only.
+    */
+
+    if(
+        mainPerson === "Maktum"
+    ){
+
+        rangeText =
+            formatDate(sunday)
+            +
+            " → "
+            +
+            formatDate(sunday);
+
+        badgeText =
+            "SUNDAY NIGHT ONLY";
+
+    }
+
+
+    document.getElementById(
+        "result"
+    ).innerHTML = `
+
+        <div class="cardHead">
+            ${title}
+        </div>
+
+        <div class="result">
+
+            <div class="person">
+                🌙 ${mainPerson}
+            </div>
+
+            <div class="nightBadge">
+                ${badgeText}
+            </div>
+
+            <div class="range">
+                ${rangeText}
+            </div>
+
+            <div class="small">
+                ${mainPerson === "Maktum"
+                    ? "Maktum does not continue night duty after Sunday."
+                    : "Night duty continues through Saturday."
+                }
+            </div>
+
+            <div class="next">
+
+                <div class="nextLabel">
+                    NEXT SUNDAY NIGHT
+                </div>
+
+                <div class="nextPerson">
+                    ${nextPerson}
+                </div>
+
+                <div class="small">
+                    ${formatDate(nextSunday)}
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    displayTeam(
+        sunday,
+        schedule
+    );
+
+}
+
+
+/* =========================================================
+   DISPLAY TEAM
+========================================================= */
+
+function displayTeam(
+    sunday,
+    schedule
+){
+
+    let html = "";
+
+
+    const data = [
+
+        {
+            name:"Vishal",
+            duty:schedule.vishal
+        },
+
+        {
+            name:"Sunil",
+            duty:schedule.sunil
+        },
+
+        {
+            name:"Maktum",
+            duty:schedule.maktum
+        }
+
+    ];
+
+
+    data.forEach(
+        item => {
+
+            let icon =
+                "☀️";
+
+            let className =
+                "day";
+
+
+            if(
+                item.duty.indexOf("NIGHT") !== -1
+            ){
+
+                icon =
+                    "🌙";
+
+                className =
+                    "night";
+
+            }
+
+
+            if(
+                item.duty.indexOf("OFF") !== -1
+            ){
+
+                icon =
+                    "🛌";
+
+                className =
+                    "off";
+
+            }
+
+
+            html += `
+
+                <div class="teamCard">
+
+                    <div class="teamName">
+                        ${item.name}
+                    </div>
+
+                    <div class="icon">
+                        ${icon}
+                    </div>
+
+                    <div class="duty ${className}">
+                        ${item.duty}
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+    );
+
+
+    document.getElementById(
+        "team"
+    ).innerHTML =
+        html;
+
+}
+
+
+/* =========================================================
+   CURRENT
+========================================================= */
+
+function showCurrent(){
+
+    activate(
+        "currentBtn"
+    );
+
+
+    document.getElementById(
+        "lifetimeBox"
+    ).style.display =
+        "none";
+
+
+    displayWeek(
+        sundayOf(
+            new Date()
+        ),
+        "CURRENT WEEK"
+    );
+
+}
+
+
+/* =========================================================
+   COMING
+========================================================= */
+
+function showComing(){
+
+    activate(
+        "comingBtn"
+    );
+
+
+    document.getElementById(
+        "lifetimeBox"
+    ).style.display =
+        "none";
+
+
+    const next =
+        addDays(
+            sundayOf(
+                new Date()
+            ),
+            7
+        );
+
+
+    displayWeek(
+        next,
+        "COMING WEEK"
+    );
+
+}
+
+
+/* =========================================================
+   LIFETIME
+========================================================= */
+
+function showLifetime(){
+
+    activate(
+        "lifetimeBtn"
+    );
+
+
+    document.getElementById(
+        "lifetimeBox"
+    ).style.display =
+        "block";
+
+
+    renderLifetime();
+
+}
+
+
+/* =========================================================
+   ACTIVE BUTTON
+========================================================= */
+
+function activate(id){
+
+    document
+        .querySelectorAll(
+            ".mainBtn"
+        )
+        .forEach(
+            button =>
+                button.classList.remove(
+                    "active"
+                )
+        );
+
+
+    document
+        .getElementById(id)
+        .classList.add(
+            "active"
+        );
+
+}
+
+
+/* =========================================================
+   LIFETIME VIEW
+========================================================= */
+
+function renderLifetime(){
+
+    const currentSunday =
+        sundayOf(
+            new Date()
+        );
+
+
+    const start =
+        addDays(
+            currentSunday,
+            lifetimeOffset * 7
+        );
+
+
+    let html = "";
+
+
+    /*
+       Show 15 weeks at a time.
+
+       There is no end date.
+
+       Moving forward repeatedly continues forever.
+    */
+
+    for(
+        let i=0;
+        i<15;
+        i++
+    ){
+
+        const sunday =
+            addDays(
+                start,
+                i * 7
+            );
+
+
+        const saturday =
+            addDays(
+                sunday,
+                6
+            );
+
+
+        const schedule =
+            getWeekSchedule(
+                sunday
+            );
+
+
+        let label =
+            schedule.sundayNight;
+
+
+        let dateText =
+            formatDate(sunday)
+            +
+            " → "
+            +
+            formatDate(saturday);
+
+
+        if(
+            label === "Maktum"
+        ){
+
+            dateText =
+                formatDate(sunday)
+                +
+                " • Sunday only";
+
+        }
+
+
+        html += `
+
+            <div class="lifeRow">
+
+                <div>
+
+                    <div class="lifeDate">
+                        ${dateText}
+                    </div>
+
+                    <div class="lifeSub">
+                        Sunday night:
+                        ${schedule.sundayNight}
+                    </div>
+
+                </div>
+
+                <div class="badge">
+                    🌙 ${label}
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    document.getElementById(
+        "lifeList"
+    ).innerHTML =
+        html;
+
+
+    document.getElementById(
+        "lifePosition"
+    ).textContent =
+        "Endless • 15 weeks shown";
+
+}
+
+
+/* =========================================================
+   LIFETIME NAVIGATION
+========================================================= */
+
+function moveLifetime(number){
+
+    lifetimeOffset += number;
+
+    renderLifetime();
+
+}
+
+
+function resetLifetime(){
+
+    lifetimeOffset = 0;
+
+    renderLifetime();
+
+}
+
+
+/* =========================================================
+   CLOCK
+========================================================= */
+
+function updateClock(){
+
+    const now =
+        new Date();
+
+
+    document.getElementById(
+        "clock"
+    ).textContent =
+        formatLongDate(now)
+        +
+        " • "
+        +
+        now.toLocaleTimeString();
+
+}
+
+
+/* =========================================================
+   START
+========================================================= */
+
+showCurrent();
+
+updateClock();
+
+
+setInterval(
+    updateClock,
+    1000
+);
+
+
+/*
+   Automatically refresh current-week
+   information as the date changes.
+*/
+
+setInterval(
+    function(){
+
+        const button =
+            document.getElementById(
+                "currentBtn"
+            );
+
+
+        if(
+            button.classList.contains(
+                "active"
+            )
+        ){
+
+            showCurrent();
+
+        }
+
+    },
+    60000
+);
+
+</script>
+
+</body>
+</html>
